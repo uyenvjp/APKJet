@@ -1,0 +1,15 @@
+# Local session and user input, not project code
+.env
+.env.*
+*.pem
+*.key
+*.log
+gateway/qa/qa-config.json
+gateway/qa/arm
+__pycache__/
+node_modules/
+base.erofs
+gpu-runtime.erofs
+# Original game APKs and local test/build files
+*.apk
+!dist/demo/*.apk

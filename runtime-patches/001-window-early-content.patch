@@ -1,0 +1,25 @@
+--- a/java/android/app/Activity.java
++++ b/java/android/app/Activity.java
+@@ -982,7 +982,8 @@
+     }
+ 
+     public <T extends View> T findViewById(int id) {
+-        return content == null ? null : content.<T>findViewById(id);
++        // The Window lazily creates its decor and the standard content root.
++        return getWindow().<T>findViewById(id);
+     }
+ 
+     public final <T extends View> T requireViewById(int id) {
+--- a/tests/apk/src/org/shiraz/fixture/WindowFixture.java
++++ b/tests/apk/src/org/shiraz/fixture/WindowFixture.java
+@@ -13,6 +13,10 @@
+   final Sample activity=new Sample(context);final Window window=activity.getWindow();
+   check(window==activity.getWindow()&&window.getContext()==activity&&window.getCallback()==activity&&window.peekDecorView()==null,"window ownership/lazy decor");
+   check(activity.requestWindowFeature(Window.FEATURE_NO_TITLE)&&window.hasFeature(Window.FEATURE_NO_TITLE),"window feature");
++  View earlyContent=activity.findViewById(android.R.id.content);
++  check(earlyContent instanceof ViewGroup,"content root available before setContentView");
++  earlyContent.setTag("early");check("early".equals(activity.findViewById(android.R.id.content).getTag()),"early tag identity");
++  check(activity.findViewById(0x7f123456)==null,"unknown ID remains absent");
+   window.setNavigationBarColor(0xff123456);window.setStatusBarColor(0xff654321);check(window.getNavigationBarColor()==0xff123456&&window.getStatusBarColor()==0xff654321,"system bar preferences");
+   window.setBackgroundDrawable(new ColorDrawable(0xff0000ff));
+   View content=new View(activity);content.setId(123);content.setBackgroundColor(0xffff0000);final int[] clicks={0},touches={0};content.setOnClickListener(new View.OnClickListener(){public void onClick(View v){clicks[0]++;}});

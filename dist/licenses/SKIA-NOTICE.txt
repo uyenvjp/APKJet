@@ -1,0 +1,26 @@
+GPU Canvas backend
+
+Shiraz links Skia (BSD-3-Clause), from https://skia.googlesource.com/skia
+Pinned revision: 5db0949ba318d248ebc3d33c73ad1251bf95c243 (chrome/m140).
+The unmodified upstream source lives in the ignored .deps/skia directory.
+Build recipe: scripts/bootstrap_skia.py.
+Linux only: its LICENSE is included in AppImage license metadata by
+build_appimage.py, and the Linux build uses the system FreeType, Fontconfig
+and OpenGL, whose distribution licenses are included by the existing packager.
+macOS: the build (main_darwin) uses none of those system libraries and installs
+Skia's LICENSE in .local/share/licenses/skia; see MACOS-GPU-NOTICE.txt.
+The GPU ripple adaptation has separate AOSP Apache-2.0 provenance in
+RIPPLE-NOTICE.txt. Shiraz's original bridge code is GPL-3.0-only.
+
+Rust GPU backend reference (shiraz-gpu / skia-rs-gpu opengl_2d.rs)
+-------------------------------------------------------------------
+Upstream reference clone: https://github.com/google/skia
+Revision studied:        044893652d327bbd814e942a0d765ccc5031f827 (2026-11-29)
+Local reference copy:    context/skia (ignored, not redistributed)
+License:                 BSD-3-Clause, Copyright (c) 2011 Google Inc.
+                         Full text preserved in LICENSES/Skia-BSD-3-Clause.txt
+No Skia source is copied into the Rust backend. The following *techniques* are
+independently re-implemented after studying Ganesh: per-op quad batching
+(FillRectOp / FillRRectOp), analytic signed-distance rounded-rect coverage,
+stencil-then-cover path fill, and the nanobench result format/methodology used
+by shiraz-gpu-bench. Names and ideas are credited; code is original GPL-3.0-only.

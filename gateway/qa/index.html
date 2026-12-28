@@ -1,0 +1,22 @@
+<!doctype html><meta charset=utf-8><title>APKJet V4 local network QA</title>
+<h1>APKJet V4 local network QA</h1><pre id="result">Starting ...</pre>
+<script type="module">
+import {createKernel} from './arm/web.mjs';
+import {prepareKernel} from './arm/unkernel-runner.js';
+const out=document.getElementById('result');
+const write=(x)=>{out.textContent+='\n'+x};
+try {
+ const {relay}=await fetch('./qa-config.json').then(r=>r.json());
+ const ctrl=new AbortController();
+ const kernel=await prepareKernel(new URL('arm',location.href).href,1,ctrl.signal);
+ const vm=await createKernel({kernel,signal:ctrl.signal,worker:true,memoryMiB:256,cpus:1,net:{kind:'net',backend:{kind:'wisp',servers:[relay]}},log:s=>write(s.replace(/\/wisp\/[^\s]+/g,'/wisp/[redacted]'))});
+ write('Kernel started; checking busybox network tools');
+ let r=await vm.exec('sh',['-c','command -v wget; cat /etc/resolv.conf; ip route || true']);write(JSON.stringify(r));
+ r=await vm.exec('sh',['-c','wget -T 8 -O- http://test.apkjet.invalid:19091/']);write('AUTHORIZED: '+JSON.stringify(r));
+ if(r.exitCode!==0||!r.stdout.includes('APKJET-WISP-QA-OK'))throw new Error('allowed roundtrip failed');
+ r=await vm.exec('sh',['-c','wget -T 5 -O- http://test.apkjet.invalid:19090/']);write('DENIED: '+JSON.stringify(r));
+ if(r.exitCode===0)throw new Error('Unexpected route allowed');
+ write('PASS: actual browser WASM guest -> Wisp -> local HTTP; different port denied.');
+ ctrl.abort();
+} catch(e){write('FAIL: '+e.stack)}
+</script>

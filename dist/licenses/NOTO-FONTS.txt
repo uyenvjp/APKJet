@@ -1,0 +1,18 @@
+Private Noto runtime fonts
+
+scripts/bootstrap_fonts.py verifies each unmodified font and notice by SHA-256.
+The fonts use the SIL Open Font License, version 1.1. The files listed below
+accompany the fonts in .local/share/shiraz/fonts.
+
+- LICENSE covers Noto Sans, Noto Naskh Arabic, Noto Sans Arabic, Noto Sans
+  Hebrew, Noto Sans Lao, Noto Sans Symbols and Noto Sans Symbols 2 from
+  https://github.com/notofonts/noto-fonts/tree/ffebf8c1ee449e544955a7e813c54f9b73848eac
+- NotoColorEmoji-LICENSE.txt accompanies Noto Color Emoji from
+  https://github.com/googlefonts/noto-emoji/tree/v2.042/fonts
+  The additional NotoEmoji-OFL.txt comes from
+  https://github.com/google/fonts/tree/e7db6ca603fd4862010383ff17ffd6cc4ffac1c0/ofl/notoemoji
+- NotoSerif-LICENSE.txt accompanies Noto Serif from
+  https://android.googlesource.com/platform/external/noto-fonts/+/android-14.0.0_r1/notoserif/
+
+Keep the original notices with redistributed fonts. The runtime keeps these
+fonts in its own directory and leaves the system font configuration unchanged.

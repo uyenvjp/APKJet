@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: GPL-3.0-only
+import {openAsBlob,readFileSync} from 'node:fs';
+import {examine} from './dist/scan.js';
+import {armProfile} from './dist/arm/profile.js';
+import assert from 'node:assert/strict';
+import {basename} from 'node:path';
+const path=process.argv[2];
+if(!path)throw Error('Usage: node check-apk.mjs /path/to/game.apk');
+const blob=await openAsBlob(path);
+const file={name:basename(path),size:blob.size,slice:blob.slice.bind(blob)};
+const {meta}=await examine(file);
+console.log('APK metadata:',JSON.stringify(meta));
+if(meta.mode!=='arm')process.exit(0);
+console.log('Guest profile:',JSON.stringify(armProfile(file.size,meta.nativeBytes,meta.engine)));
+await import('./dist/arm/wasm_exec.js');
+const go=new globalThis.Go();
+const {instance}=await WebAssembly.instantiate(readFileSync('./dist/arm/shiraz-assemble.wasm'),go.importObject);
+go.run(instance).catch(e=>{console.error(e);process.exit(1)});
+const result=globalThis.shirazPrepareBrowserApk(readFileSync(path),'0.385.0');
+assert.equal(typeof result,'string','Shiraz inspector must accept input');
+const prepared=JSON.parse(result);
+assert.equal(prepared.package,meta.pkg);
+assert.equal(prepared.architecture,'aarch64');
+console.log('Shiraz metadata accepted:',JSON.stringify({package:prepared.package,activity:prepared.activity,sha256:prepared.sha256,native:prepared.native,native_libs:prepared.native_libs.length}));
+console.log('Inspector only: Android boot and gameplay not verified.');
+process.exit(0);

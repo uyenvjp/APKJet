@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0e1a"><meta name="referrer" content="no-referrer">
+  <title>APKJet · Chơi APK trên trình duyệt</title>
+  <meta name="description" content="Mở game từ tệp APK tương thích và chơi trực tiếp trên trình duyệt của bạn.">
+  <link rel="preload" as="image" href="art/lake.png">
+  <link rel="stylesheet" href="main.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap nav">
+  <a class="brand" href="./" aria-label="Trang chủ APKJet"><canvas class="pad" aria-hidden="true" width="24" height="17"></canvas><span>APK<b>Jet</b></span></a>
+  <nav aria-label="Tiện ích">
+   <button id="collection" title="Thư viện" aria-label="Thư viện"><i data-icon="Library"></i><span>Thư viện</span></button>
+   <button id="guide" title="Hướng dẫn" aria-label="Hướng dẫn"><i data-icon="CircleHelp"></i><span>Hướng dẫn</span></button>
+   <span class="divide"></span>
+   <button id="prefs" class="icononly" title="Cài đặt" aria-label="Cài đặt"><i data-icon="Settings"></i></button>
+  </nav>
+ </div>
+</header>
+<main class="wrap">
+ <input id="file" type="file" accept=".apk,application/vnd.android.package-archive" hidden>
+ <section class="hero" id="drop" aria-labelledby="headline">
+   <div class="scenery"></div><div class="motes" aria-hidden="true"></div>
+   <div class="intro">
+    <div class="upload" aria-hidden="true"><canvas id="cloud" width="34" height="27"></canvas></div>
+    <h1 id="headline"><span id="prompt">Thả tệp <em>APK</em> vào đây</span><span id="touch">Chơi <em>APK</em> trên web</span></h1>
+    <p>Chơi ngay trên trình duyệt, không cần cài đặt</p>
+    <button class="primary" id="pick"><i data-icon="FolderOpen"></i>Chọn tệp APK</button>
+    <div class="limit">Tối đa 512 MiB · Unity thử nghiệm</div>
+   </div>
+ </section>
+ <div class="privacy"><i data-icon="ShieldCheck"></i><span>APK được xử lý trên thiết bị của bạn</span></div>
+ <section class="demos" aria-labelledby="demotitle">
+  <div class="row"><h2 id="demotitle"><i data-icon="Gamepad2"></i>Game chơi thử</h2><button id="specs" class="subtle">APK nào chạy được?<i data-icon="Info"></i></button></div>
+  <div class="cards" id="cards"></div>
+ </section>
+</main>
+<footer class="wrap"><span class="version">APKJet <span>·</span> Bản thử nghiệm</span><button id="credits">Mã nguồn &amp; giấy phép</button></footer>
+<div class="player" id="stage" hidden>
+ <div class="toolbar">
+  <button class="btn icononly" id="exit" aria-label="Đóng trò chơi" title="Đóng trò chơi"><i data-icon="X"></i></button>
+  <div class="titling"><strong id="gameTitle"></strong><span id="gameMeta"></span><span id="fps" hidden></span></div>
+  <div class="tools">
+    <button class="btn icononly" id="save" title="Lưu APK vào thư viện" aria-label="Lưu APK vào thư viện"><i data-icon="Bookmark"></i></button>
+    <button class="btn icononly" id="restart" title="Chơi lại" aria-label="Chơi lại"><i data-icon="RotateCw"></i></button>
+    <button class="btn icononly" id="zoom" title="Toàn màn hình" aria-label="Toàn màn hình"><i data-icon="Maximize"></i></button>
+  </div>
+ </div>
+ <div class="arena" id="arena"><div id="screen"></div>
+  <div id="loading" class="feedback" aria-live="polite">
+   <canvas class="pad" width="24" height="17" aria-hidden="true"></canvas>
+   <strong id="loadText">Đang mở APK</strong>
+   <progress id="meter" max="100" value="3"></progress>
+   <p id="note"></p><button id="cancel" class="btn">Hủy</button>
+  </div>
+  <div id="error" class="feedback" role="alert" hidden>
+   <i data-icon="CircleAlert"></i><h2 id="problemTitle">Chưa chạy được APK</h2><p id="cause"></p>
+   <details id="diagnostics"><summary>Chi tiết kỹ thuật</summary><pre id="report"></pre></details>
+   <div class="actions"><button class="primary" id="replace"><i data-icon="FolderOpen"></i>Chọn APK khác</button><button id="alt" class="btn"></button></div>
+  </div>
+ </div>
+ <button class="btn icononly" id="shrink" hidden title="Thoát toàn màn hình" aria-label="Thoát toàn màn hình"><i data-icon="Minimize"></i></button>
+</div>
+<dialog id="panel" aria-labelledby="panelTitle">
+ <div class="row dialogHead"><h2 id="panelTitle"></h2><button class="icononly" id="closePanel" title="Đóng" aria-label="Đóng"><i data-icon="X"></i></button></div>
+ <div id="content"></div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript>Hãy bật JavaScript để chạy APKJet.</noscript>
+</body></html>
